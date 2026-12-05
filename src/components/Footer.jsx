@@ -11,7 +11,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="rounded-t-[2.5rem] bg-ink text-cream">
+    <footer className="bg-ink text-cream">
       {/* Closing call to action */}
       <div className="mx-auto max-w-6xl px-5 pt-16 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-8 border-b border-cream/15 pb-14 lg:flex-row lg:items-center">
@@ -37,7 +37,7 @@ export default function Footer() {
           >
             <span
               aria-hidden="true"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-clay font-heading text-lg font-black text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-md bg-clay-deep font-heading text-base font-black text-white"
             >
               B
             </span>

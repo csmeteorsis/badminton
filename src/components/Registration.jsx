@@ -4,7 +4,7 @@ import Reveal from "./ui/Reveal.jsx";
 import SectionHeading from "./ui/SectionHeading.jsx";
 
 const FIELD =
-  "w-full rounded-2xl border border-ink/15 bg-white px-4 py-3.5 font-body text-base text-ink placeholder:text-ink/70 transition-all duration-200 focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/40";
+  "w-full rounded-md border border-ink/20 bg-white px-4 py-3.5 font-body text-base text-ink placeholder:text-ink/75 transition-all duration-200 focus:border-clay-deep focus:outline-none focus:ring-2 focus:ring-clay/40";
 
 const MAP_SRC =
   "https://www.openstreetmap.org/export/embed.html?bbox=-73.9975%2C40.7320%2C-73.9820%2C40.7400&layer=mapnik&marker=40.7360%2C-73.9898";
@@ -22,7 +22,7 @@ export default function Registration() {
     <section
       id="register"
       aria-labelledby="register-title"
-      className="scroll-mt-24 py-20 sm:py-24"
+      className="scroll-mt-32 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
@@ -36,7 +36,7 @@ export default function Registration() {
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {/* ---------- Form ---------- */}
           <Reveal>
-            <div className="rounded-[2rem] bg-white p-6 shadow-[0_30px_70px_-50px_rgba(46,42,38,0.7)] ring-1 ring-ink/10 sm:p-9">
+            <div className="rounded-lg bg-white p-6 shadow-[0_30px_70px_-50px_rgba(46,42,38,0.7)] ring-1 ring-ink/10 sm:p-9">
               {submitted ? (
                 <div
                   role="status"
@@ -52,7 +52,7 @@ export default function Registration() {
                   <h3 className="mt-5 font-heading text-2xl font-extrabold text-ink">
                     You're in — see you on court!
                   </h3>
-                  <p className="mt-3 max-w-sm text-ink/70">
+                  <p className="mt-3 max-w-sm text-ink/75">
                     We received your {intent === "room" ? "room booking" : "registration"}{" "}
                     request and will email your confirmation shortly. Just play
                     at once.
@@ -79,10 +79,10 @@ export default function Registration() {
                       ].map((opt) => (
                         <label
                           key={opt.id}
-                          className={`cursor-pointer rounded-2xl border px-4 py-3 text-center font-heading text-sm font-bold transition-all duration-200 ${
+                          className={`cursor-pointer rounded-md border px-4 py-3 text-center font-heading text-sm font-bold transition-all duration-200 ${
                             intent === opt.id
-                              ? "border-clay bg-clay/10 text-clay-deep ring-1 ring-clay/40"
-                              : "border-ink/15 bg-white text-ink/70 hover:border-ink/30 hover:bg-sand/60"
+                              ? "border-clay-deep bg-sky text-clay-dark ring-1 ring-clay-deep/40"
+                              : "border-ink/20 bg-white text-ink/75 hover:border-ink/40 hover:bg-sand/60"
                           }`}
                         >
                           <input
@@ -176,7 +176,7 @@ export default function Registration() {
                       htmlFor="message"
                       className="block font-heading text-sm font-bold text-ink"
                     >
-                      Anything we should know? <span className="text-ink/70">(optional)</span>
+                      Anything we should know? <span className="text-ink/75">(optional)</span>
                     </label>
                     <textarea
                       id="message"
@@ -193,7 +193,7 @@ export default function Registration() {
                   >
                     book room now
                   </Button>
-                  <p className="mt-3 text-center text-xs leading-relaxed text-ink/70">
+                  <p className="mt-3 text-center text-xs leading-relaxed text-ink/75">
                     We reply within one working day. Student ID required on
                     arrival.
                   </p>
@@ -205,22 +205,22 @@ export default function Registration() {
           {/* ---------- Map & contact ---------- */}
           <Reveal delay={120}>
             <div className="flex h-full flex-col gap-6">
-              <div className="overflow-hidden rounded-[2rem] bg-white p-3 shadow-[0_30px_70px_-50px_rgba(46,42,38,0.7)] ring-1 ring-ink/10">
+              <div className="overflow-hidden rounded-lg bg-white p-3 shadow-[0_30px_70px_-50px_rgba(46,42,38,0.7)] ring-1 ring-ink/10">
                 <iframe
                   title="Map showing the BAT courts at 24 Maple Street"
                   src={MAP_SRC}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="h-72 w-full rounded-[1.5rem] border-0 sm:h-80"
+                  className="h-72 w-full rounded-md border-0 sm:h-80"
                 />
               </div>
 
-              <div className="flex flex-1 flex-col gap-5 rounded-[2rem] bg-sand/80 p-6 ring-1 ring-ink/10 sm:p-8">
+              <div className="flex flex-1 flex-col gap-5 rounded-lg bg-sand/80 p-6 ring-1 ring-ink/10 sm:p-8">
                 <div>
                   <h3 className="font-heading text-xl font-extrabold text-ink">
                     Find us
                   </h3>
-                  <address className="mt-2 not-italic text-base leading-relaxed text-ink/70">
+                  <address className="mt-2 not-italic text-base leading-relaxed text-ink/75">
                     BAT Courts · 24 Maple Street
                     <br />
                     Union Square, New York, NY 10003
@@ -239,15 +239,15 @@ export default function Registration() {
                 <dl className="grid gap-3 border-t border-ink/10 pt-5 text-sm sm:grid-cols-2">
                   <div>
                     <dt className="font-heading font-extrabold text-ink">Opening hours</dt>
-                    <dd className="mt-1 text-ink/70">Mon–Fri 07:00–22:00</dd>
-                    <dd className="text-ink/70">Sat–Sun 09:00–20:00</dd>
+                    <dd className="mt-1 text-ink/75">Mon–Fri 07:00–22:00</dd>
+                    <dd className="text-ink/75">Sat–Sun 09:00–20:00</dd>
                   </div>
                   <div>
                     <dt className="font-heading font-extrabold text-ink">Direct</dt>
                     <dd className="mt-1">
                       <a
                         href="mailto:play@bat.club"
-                        className="text-ink/70 underline-offset-4 transition-colors hover:text-clay-deep hover:underline"
+                        className="text-ink/75 underline-offset-4 transition-colors hover:text-clay-deep hover:underline"
                       >
                         play@bat.club
                       </a>
@@ -257,7 +257,7 @@ export default function Registration() {
                         href="https://facrbook.com/123456"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-ink/70 underline-offset-4 transition-colors hover:text-clay-deep hover:underline"
+                        className="text-ink/75 underline-offset-4 transition-colors hover:text-clay-deep hover:underline"
                       >
                         facrbook.com/123456
                       </a>

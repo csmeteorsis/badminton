@@ -40,7 +40,7 @@ export default function Gallery() {
     <section
       id="gallery"
       aria-labelledby="gallery-title"
-      className="scroll-mt-24 bg-sand/70 py-20 sm:py-24"
+      className="scroll-mt-32 bg-sand/70 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
@@ -58,7 +58,7 @@ export default function Gallery() {
               delay={(i % 3) * 90}
               className={i === 0 ? "sm:col-span-2 lg:col-span-1" : ""}
             >
-              <figure className="group relative overflow-hidden rounded-[1.75rem] bg-white shadow-[0_26px_60px_-45px_rgba(46,42,38,0.7)] ring-1 ring-ink/10">
+              <figure className="group relative overflow-hidden rounded-lg bg-white shadow-[0_26px_60px_-45px_rgba(46,42,38,0.7)] ring-1 ring-ink/10">
                 <div className="aspect-[4/3] w-full overflow-hidden">
                   <SmartImage
                     src={shot.src}

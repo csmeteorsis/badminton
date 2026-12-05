@@ -1,15 +1,14 @@
 const VARIANTS = {
-  primary:
-    "bg-clay-deep text-white shadow-[0_16px_36px_-18px_rgba(140,69,38,0.9)] hover:bg-clay-dark hover:shadow-[0_22px_44px_-18px_rgba(140,69,38,0.95)]",
+  primary: "bg-clay-deep text-white hover:bg-clay-dark",
   secondary:
-    "bg-white text-ink ring-1 ring-ink/15 hover:bg-sand hover:ring-ink/30 hover:shadow-[0_16px_36px_-24px_rgba(46,42,38,0.6)]",
+    "bg-white text-ink ring-1 ring-ink/20 hover:bg-sand hover:ring-clay-deep/50",
   outlineLight:
-    "bg-transparent text-cream ring-1 ring-cream/40 hover:bg-cream hover:text-ink",
-  soft: "bg-clay/15 text-clay-dark ring-1 ring-clay/30 hover:bg-clay/25",
+    "bg-transparent text-white ring-1 ring-white/50 hover:bg-white hover:text-ink",
+  soft: "bg-sky text-clay-dark ring-1 ring-clay-deep/30 hover:bg-clay/15",
 };
 
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-heading text-base font-extrabold tracking-tight transition-all duration-300 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-deep focus-visible:ring-offset-2 focus-visible:ring-offset-cream";
+  "inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 font-heading text-base font-extrabold tracking-tight transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-deep focus-visible:ring-offset-2 focus-visible:ring-offset-cream";
 
 /**
  * The site's call-to-action button. Renders an <a> when `href` is provided,

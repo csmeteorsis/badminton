@@ -1,9 +1,5 @@
 import Button from "./ui/Button.jsx";
 import Reveal from "./ui/Reveal.jsx";
-import SmartImage from "./ui/SmartImage.jsx";
-
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1100&q=70";
 
 function FacebookIcon({ className = "" }) {
   return (
@@ -13,124 +9,222 @@ function FacebookIcon({ className = "" }) {
   );
 }
 
+/* Right-edge quick actions, Meteorsis-style */
+const QUICK_ACTIONS = [
+  {
+    href: "#register",
+    label: "Book a room",
+    bg: "bg-clay-deep hover:bg-clay-dark",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    ),
+  },
+  {
+    href: "#gallery",
+    label: "View the gallery",
+    bg: "bg-[#2f9e55] hover:bg-[#268a48]",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="1" />
+        <circle cx="9" cy="10" r="1.6" />
+        <path d="M3 17l5-4 4 3 4-3 5 4" />
+      </svg>
+    ),
+  },
+  {
+    href: "#faq",
+    label: "Read the FAQ",
+    bg: "bg-[#d64545] hover:bg-[#c23a3a]",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+        <path d="M9.1 9a3 3 0 015.8 1c0 2-3 2.5-3 4.5" />
+        <circle cx="12" cy="17.5" r="0.5" fill="currentColor" />
+        <circle cx="12" cy="12" r="9.2" />
+      </svg>
+    ),
+  },
+  {
+    href: "mailto:play@bat.club",
+    label: "Email BAT",
+    bg: "bg-clay hover:bg-clay-deep",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="1" />
+        <path d="M3 7l9 6 9-6" />
+      </svg>
+    ),
+  },
+];
+
+/* Original booking conversation for the phone mockup */
+const CHAT = [
+  { from: "them", text: "Any courts free Friday 6pm? 🏸" },
+  { from: "bat", text: "Court 3 is yours — Friday 6:00 pm. Confirmation sent ✓" },
+  { from: "them", text: "Perfect. Just play at once!" },
+];
+
 export default function Hero() {
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative overflow-hidden pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-28 lg:pt-40"
+      className="relative overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-40"
     >
-      {/* Organic background shapes */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-28 h-[26rem] w-[26rem] rounded-full bg-clay/15 blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-sand blur-2xl"
-      />
+      {/* Scattered deco dots */}
+      <span aria-hidden="true" className="absolute left-[7%] top-44 h-5 w-5 rounded-full bg-sun" />
+      <span aria-hidden="true" className="absolute right-[18%] top-64 h-3.5 w-3.5 rounded-full bg-clay/70" />
+      <span aria-hidden="true" className="absolute left-[42%] top-36 h-3 w-3 rounded-full bg-sky" />
+      <span aria-hidden="true" className="absolute right-[8%] bottom-24 h-4 w-4 rounded-full bg-sun/80" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      {/* Right-edge quick actions */}
+      <div className="absolute right-0 top-[36%] z-30 hidden flex-col shadow-[0_10px_30px_-15px_rgba(36,66,94,0.7)] xl:flex">
+        {QUICK_ACTIONS.map((action) => (
+          <a
+            key={action.label}
+            href={action.href}
+            aria-label={action.label}
+            title={action.label}
+            className={`flex h-12 w-12 items-center justify-center text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white ${action.bg}`}
+          >
+            {action.icon}
+          </a>
+        ))}
+      </div>
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2">
+        {/* Copy */}
         <div>
           <Reveal>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-heading text-[0.7rem] font-extrabold uppercase tracking-[0.18em] text-clay-deep ring-1 ring-ink/10">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-clay" />
-              Students · Session classes · Events
+            <p className="font-heading text-xs font-extrabold uppercase tracking-[0.2em] text-clay-dark">
+              Message-style booking · no app needed
             </p>
           </Reveal>
-
           <Reveal delay={80}>
             <h1
               id="hero-title"
-              className="mt-6 font-heading text-[2.6rem] font-black leading-[1.03] tracking-tight text-ink sm:text-6xl lg:text-[4.25rem]"
+              className="mt-4 font-heading text-4xl font-black leading-[1.08] tracking-tight text-navy sm:text-5xl lg:text-[3.5rem]"
             >
-              Play bat now.{" "}
-              <span className="text-clay-deep">Book your room</span> in under a
-              minute.
+              Your court, one message away.
             </h1>
           </Reveal>
-
           <Reveal delay={160}>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/75 sm:text-xl">
-              BAT is the friendly campus spot for students who want to start
-              session classes. Reserve a room, join a course, register for the
-              next event — <em className="not-italic font-semibold text-ink">just play at once.</em>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink/75">
+              BAT keeps booking as simple as texting a friend. Send your
+              request, get a confirmation, and just play at once — built for
+              students who want more court time and less admin.
             </p>
           </Reveal>
-
           <Reveal delay={240}>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button href="#register" className="px-8 py-4 text-lg">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Button href="#register" className="px-7 py-3.5 text-lg">
                 book room now
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                >
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
               </Button>
-              <Button href="#services" variant="secondary" className="px-8 py-4 text-lg">
-                Explore services
+              <Button href="#services" variant="secondary" className="px-7 py-3.5 text-lg">
+                See how it works
               </Button>
             </div>
           </Reveal>
-
           <Reveal delay={320}>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-ink/75">
-              <span className="font-heading font-bold text-ink">
-                ★ 4.9 student rating
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink/75">
+              <span>
+                <span className="font-heading font-black text-ink">★ 4.9</span>{" "}
+                student rating
               </span>
-              <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-ink/30 sm:block" />
+              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-ink/30" />
               <span>2,400+ rooms booked this term</span>
               <a
                 href="https://facrbook.com/123456"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-heading font-bold text-ink ring-1 ring-ink/10 transition-all duration-300 hover:-translate-y-0.5 hover:ring-clay/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-deep"
                 aria-label="BAT on Facebook (opens in a new tab)"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-sand text-navy transition-colors hover:bg-sky hover:text-clay-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-deep"
               >
-                <FacebookIcon className="h-4 w-4 text-clay-deep transition-colors group-hover:text-clay" />
-                Facebook
+                <FacebookIcon className="h-3.5 w-3.5" />
               </a>
             </div>
           </Reveal>
         </div>
 
-        {/* Image collage */}
-        <Reveal delay={180} className="relative">
-          <div className="relative mx-auto max-w-md lg:max-w-none">
-            <div className="overflow-hidden rounded-[2.75rem] rounded-tr-[6rem] rounded-bl-[6rem] shadow-[0_40px_80px_-40px_rgba(46,42,38,0.55)] ring-1 ring-ink/10">
-              <SmartImage
-                src={HERO_IMAGE}
-                alt="Students playing a friendly bat match in a bright campus room"
-                loading="eager"
-                className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-105"
-              />
-            </div>
-
-            <div className="absolute -bottom-6 -left-4 w-56 rounded-3xl bg-white p-5 shadow-[0_24px_50px_-30px_rgba(46,42,38,0.7)] ring-1 ring-ink/10 sm:-left-8">
-              <p className="font-heading text-xs font-extrabold uppercase tracking-widest text-clay-deep">
-                Next free slot
-              </p>
-              <p className="mt-1 font-heading text-xl font-extrabold text-ink">
-                Today · 17:30
-              </p>
-              <p className="mt-1 text-sm text-ink/70">Room 4 · riverside court</p>
-              <Button href="#register" variant="soft" className="mt-3 w-full px-4 py-2.5 text-sm">
-                book room now
-              </Button>
-            </div>
-
+        {/* Phone mockup over the yellow circle */}
+        <Reveal delay={160} className="relative">
+          <div className="relative mx-auto max-w-[19rem] sm:max-w-[21rem]">
             <div
               aria-hidden="true"
-              className="absolute -right-5 -top-5 hidden h-24 w-24 rounded-full bg-clay/25 ring-8 ring-cream sm:block"
+              className="absolute inset-x-0 top-14 mx-auto h-[21rem] w-[21rem] rounded-full bg-sun sm:h-[23rem] sm:w-[23rem]"
             />
+            <span
+              aria-hidden="true"
+              className="absolute -left-6 top-10 h-4 w-4 rounded-full bg-clay"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -right-3 top-32 h-3 w-3 rounded-full bg-clay-deep"
+            />
+
+            <div className="relative mx-auto w-full rounded-[2.75rem] border-[10px] border-[#22262c] bg-[#22262c] shadow-[0_35px_60px_-30px_rgba(36,66,94,0.8)]">
+              {/* speaker + camera */}
+              <div aria-hidden="true" className="absolute left-1/2 top-1.5 flex -translate-x-1/2 items-center gap-2">
+                <span className="h-1.5 w-12 rounded-full bg-[#3a3f46]" />
+                <span className="h-2 w-2 rounded-full bg-[#3a3f46]" />
+              </div>
+
+              {/* screen */}
+              <div className="mt-6 overflow-hidden rounded-[2.1rem] bg-[#f3f5f7]">
+                <div className="flex items-center justify-between bg-clay-deep px-5 py-2 text-[0.65rem] font-heading font-bold text-white">
+                  <span>9:41 AM</span>
+                  <span className="flex items-center gap-1.5">
+                    <span aria-hidden="true" className="tracking-tighter">▮▮▮</span>
+                    <span aria-hidden="true">97%</span>
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2 border-b border-ink/10 bg-white px-4 py-2.5">
+                  <span aria-hidden="true" className="text-clay-deep">‹</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-md bg-clay-deep font-heading text-xs font-black text-white">
+                    B
+                  </span>
+                  <div>
+                    <p className="font-heading text-xs font-extrabold leading-none text-ink">BAT Courts</p>
+                    <p className="mt-0.5 text-[0.65rem] leading-none text-ink/75">always replying</p>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 p-3.5">
+                  {CHAT.map((msg, i) => (
+                    <div
+                      key={i}
+                      className={`max-w-[85%] rounded-xl px-3.5 py-2 text-[0.8rem] leading-snug ${
+                        msg.from === "bat"
+                          ? "ml-auto rounded-br-sm bg-clay-deep text-white"
+                          : "rounded-bl-sm border border-ink/10 bg-white text-ink"
+                      }`}
+                    >
+                      {msg.text}
+                    </div>
+                  ))}
+                  <p className="pt-1 text-center text-[0.6rem] font-heading font-bold uppercase tracking-widest text-ink/75">
+                    today
+                  </p>
+                </div>
+
+                <div className="px-3.5 pb-4">
+                  <div className="flex items-center gap-2 rounded-md border border-ink/15 bg-white px-3 py-2">
+                    <span aria-hidden="true" className="text-clay-deep">+</span>
+                    <span className="text-xs text-ink/75">Message BAT…</span>
+                    <span
+                      aria-hidden="true"
+                      className="ml-auto flex h-6 w-6 items-center justify-center rounded-md bg-clay-deep text-[0.7rem] text-white"
+                    >
+                      ➤
+                    </span>
+                  </div>
+                </div>
+              </div>
+              {/* home indicator */}
+              <div aria-hidden="true" className="mx-auto my-2.5 h-1 w-24 rounded-full bg-[#4a4f56]" />
+            </div>
           </div>
         </Reveal>
       </div>

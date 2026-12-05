@@ -13,7 +13,7 @@ export default function Stats() {
     <section aria-label="BAT in numbers" className="pb-6 sm:pb-10">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <ul className="grid grid-cols-2 gap-6 rounded-[2rem] bg-white px-6 py-8 shadow-[0_30px_60px_-45px_rgba(46,42,38,0.6)] ring-1 ring-ink/10 sm:gap-8 sm:px-10 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-6 rounded-lg bg-white px-6 py-8 shadow-[0_30px_60px_-45px_rgba(36,66,94,0.6)] ring-1 ring-ink/10 sm:gap-8 sm:px-10 lg:grid-cols-4">
             {STATS.map((stat) => (
               <li
                 key={stat.label}
@@ -22,7 +22,7 @@ export default function Stats() {
                 <span className="font-heading text-4xl font-black tracking-tight text-clay-deep sm:text-5xl">
                   <Counter end={stat.end} suffix={stat.suffix} />
                 </span>
-                <span className="mt-2 text-sm leading-snug text-ink/70">
+                <span className="mt-2 text-sm leading-snug text-ink/75">
                   {stat.label}
                 </span>
               </li>

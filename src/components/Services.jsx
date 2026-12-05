@@ -22,7 +22,7 @@ export default function Services() {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="scroll-mt-24 py-20 sm:py-24"
+      className="scroll-mt-32 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
@@ -35,7 +35,7 @@ export default function Services() {
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {/* Featured offering */}
           <Reveal className="lg:col-span-1">
-            <article className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-clay-deep p-8 text-white shadow-[0_30px_70px_-40px_rgba(140,69,38,0.95)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_40px_80px_-40px_rgba(140,69,38,1)]">
+            <article className="group relative flex h-full flex-col overflow-hidden rounded-lg bg-clay-deep p-8 text-white shadow-[0_30px_70px_-40px_rgba(140,69,38,0.95)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_40px_80px_-40px_rgba(140,69,38,1)]">
               <div
                 aria-hidden="true"
                 className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-white/10 transition-transform duration-500 group-hover:scale-125"
@@ -73,14 +73,14 @@ export default function Services() {
 
           {SUPPORTING.map((item, i) => (
             <Reveal key={item.title} delay={100 + i * 100}>
-              <article className="flex h-full flex-col rounded-[2rem] bg-white p-8 ring-1 ring-ink/10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_34px_70px_-45px_rgba(46,42,38,0.7)] hover:ring-clay/40">
+              <article className="flex h-full flex-col rounded-lg bg-white p-8 ring-1 ring-ink/10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_34px_70px_-45px_rgba(46,42,38,0.7)] hover:ring-clay/40">
                 <span className="font-heading text-sm font-black tracking-widest text-clay-deep">
                   {item.n}
                 </span>
                 <h3 className="mt-4 font-heading text-2xl font-extrabold leading-snug text-ink">
                   {item.title}
                 </h3>
-                <p className="mt-4 flex-1 text-base leading-relaxed text-ink/70">
+                <p className="mt-4 flex-1 text-base leading-relaxed text-ink/75">
                   {item.body}
                 </p>
                 <a

@@ -29,7 +29,7 @@ function FaqItem({ item, index, open, onToggle }) {
   const buttonId = `faq-button-${index}`;
 
   return (
-    <li className="overflow-hidden rounded-2xl bg-white ring-1 ring-ink/10 transition-shadow duration-300 hover:shadow-[0_24px_50px_-40px_rgba(46,42,38,0.7)]">
+    <li className="overflow-hidden rounded-lg bg-white ring-1 ring-ink/10 transition-shadow duration-300 hover:shadow-[0_24px_50px_-40px_rgba(46,42,38,0.7)]">
       <h3>
         <button
           type="button"
@@ -63,7 +63,7 @@ function FaqItem({ item, index, open, onToggle }) {
         }`}
       >
         <div className="overflow-hidden">
-          <p className="px-6 pb-6 text-[0.95rem] leading-relaxed text-ink/70">
+          <p className="px-6 pb-6 text-[0.95rem] leading-relaxed text-ink/75">
             {item.a}
           </p>
         </div>
@@ -79,7 +79,7 @@ export default function Faq() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="scroll-mt-24 bg-sand/70 py-20 sm:py-24"
+      className="scroll-mt-32 bg-sand/70 py-20 sm:py-24"
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
@@ -92,7 +92,7 @@ export default function Faq() {
           >
             Questions, answered
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-ink/70">
+          <p className="mt-4 text-base leading-relaxed text-ink/75">
             Everything you need before your first visit. Still unsure? Message
             us on Facebook and a real person will reply.
           </p>
@@ -100,7 +100,7 @@ export default function Faq() {
             href="https://facrbook.com/123456"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-heading text-sm font-extrabold text-ink ring-1 ring-ink/10 transition-all duration-300 hover:-translate-y-0.5 hover:ring-clay/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-deep"
+            className="mt-6 inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 font-heading text-sm font-extrabold text-ink ring-1 ring-ink/15 transition-all duration-200 hover:-translate-y-0.5 hover:ring-clay-deep/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-deep"
           >
             Ask on Facebook
             <span aria-hidden="true">↗</span>

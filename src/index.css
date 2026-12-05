@@ -2,13 +2,19 @@
 
 /* Design tokens only — every visual style lives in Tailwind utility classes. */
 @theme {
-  --color-cream: #f6f1ea;
-  --color-sand: #efe7db;
-  --color-clay: #c96f4a;
-  --color-clay-deep: #a95533;
-  --color-clay-dark: #8c4526;
-  --color-clay-soft: #e9a98d;
-  --color-ink: #2e2a26;
+  /* Meteorsis-inspired flat theme — same token names, new values */
+  --color-cream: #ffffff; /* page base */
+  --color-sand: #eff6fb; /* light blue panel tint */
+  --color-sky: #dff0fa; /* soft section tint */
+  --color-navy: #1470af; /* brand blue (headings, nav) */
+  --color-ink: #24425e; /* dark blue-gray text */
+  --color-sun: #f6b40e; /* yellow accent circle / dots */
+
+  /* accent tokens reused across components */
+  --color-clay: #1789c6; /* decorative blue */
+  --color-clay-deep: #1470af; /* primary button / solid blue */
+  --color-clay-dark: #0e5d93; /* hover / eyebrow text */
+  --color-clay-soft: #9ed4f2; /* light blue accent on dark */
 
   --font-heading: "Nunito", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Lora", ui-serif, Georgia, serif;

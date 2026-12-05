@@ -7,7 +7,7 @@ export default function CtaBand() {
     <section aria-labelledby="cta-title" className="py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-ink px-6 py-14 text-center sm:px-12">
+          <div className="relative overflow-hidden rounded-lg bg-ink px-6 py-14 text-center sm:px-12">
             <div
               aria-hidden="true"
               className="absolute -left-16 -top-16 h-56 w-56 rounded-full bg-clay/30 blur-2xl"
